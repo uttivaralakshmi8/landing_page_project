@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSpace AI | Premium Smart Headphones</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons (Free Icons) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- ==========================================
+         CSS STYLES
+         ========================================== -->
+    <style>
+        /* --- CSS Variables & Theming --- */
+        :root {
+            /* Light Theme (Default) */
+            --bg-base: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --accent-primary: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #e2e8f0;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            --font-main: 'Inter', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --bg-base: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-surface-alt: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent-primary: #3b82f6;
+            --accent-hover: #60a5fa;
+            --border-color: #334155;
+            --glass-bg: rgba(15, 23, 42, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Reset & Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        /* --- Layout & Typography --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Components --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Button Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 600ms linear;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes ripple-animation {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* --- 1. Loading Screen --- */
+        #loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-base);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-logo {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* --- 2. Sticky Navigation --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i { color: var(--accent-primary); font-size: 1.8rem; }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link.active::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .theme-btn, .menu-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-btn:hover { color: var(--accent-primary); }
+        .menu-btn { display: none; }
+
+        /* --- 3. Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: floatShape 10s infinite alternate;
+        }
+
+        .shape-1 { top: -10%; left: -5%; width: 400px; height: 400px; background: var(--accent-primary); }
+        .shape-2 { bottom: -10%; right: -5%; width: 500px; height: 500px; background: #8b5cf6; }
+
+        @keyframes floatShape {
+            100% { transform: translate(30px, 30px); }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 30px;
+            background: var(--bg-surface-alt);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .slide.active { opacity: 1; z-index: 1; }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            animation: floatImg 6s ease-in-out infinite;
+        }
+
+        @keyframes floatImg {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 10;
+            background: var(--glass-bg);
+            padding: 8px 16px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .slider-arrow {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .slider-arrow:hover { color: var(--accent-primary); }
+
+        .slider-dots { display: flex; gap: 8px; }
+        .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .dot.active { background: var(--accent-primary); width: 24px; border-radius: 10px; }
+
+        /* --- 4. Features Section --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--bg-surface);
+            padding: 40px 32px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-primary);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-surface-alt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-primary);
+            margin: 0 auto 24px auto;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--accent-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* --- 5. Product Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: white; font-size: 2.5rem; transform: translateY(20px); transition: transform 0.3s; }
+        .gallery-item:hover .gallery-overlay i { transform: translateY(0); }
+
+        /* Lightbox */
+        #lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        #lightbox.active { opacity: 1; visibility: visible; }
+        
+        #lightbox-img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        .lb-controls button {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .lb-controls button:hover { background: var(--accent-primary); }
+        .lb-close { top: 30px; right: 30px; }
+        .lb-prev { left: 30px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 30px; top: 50%; transform: translateY(-50%); }
+
+        /* --- 6. Pricing Section --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            background: var(--bg-surface-alt);
+            border: 2px solid var(--accent-primary);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 20px; right: -35px;
+            background: var(--accent-primary);
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .pricing-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .pricing-card.featured:hover { transform: scale(1.05) translateY(-10px); }
+
+        .plan-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+        .plan-price { font-size: 3.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 24px; }
+        .plan-price span { font-size: 1rem; color: var(--text-secondary); font-weight: 500; }
+
+        .plan-features { margin-bottom: 32px; text-align: left; }
+        .plan-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+        .plan-features li i { color: var(--accent-primary); font-size: 1.2rem; }
+
+        /* --- 7. Statistics Section --- */
+        .stats-section {
+            background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-alt));
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 80px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item h4 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+        .stat-item p { color: var(--text-secondary); font-weight: 500; font-size: 1.1rem; }
+
+        /* --- 8. Testimonials --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: var(--bg-surface);
+            padding: 40px 30px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-sm); }
+        
+        .stars { color: #f59e0b; margin-bottom: 16px; font-size: 1.2rem; }
+        .review-text { color: var(--text-secondary); font-style: italic; margin-bottom: 24px; }
+        
+        .user-info { display: flex; align-items: center; gap: 16px; }
+        .user-info img { width: 50px; height: 50px; border-radius: 50%; }
+        .user-info h5 { font-size: 1.1rem; }
+        .user-info p { font-size: 0.9rem; color: var(--text-secondary); }
+
+        /* --- 9. FAQ Section --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .accordion-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .accordion-header {
+            width: 100%;
+            padding: 20px 24px;
+            background: transparent;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        .accordion-header i { transition: transform 0.3s; }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .accordion-content { padding: 0 24px 20px 24px; color: var(--text-secondary); }
+        .accordion-item.active { border-color: var(--accent-primary); }
+        .accordion-item.active .accordion-header i { transform: rotate(180deg); color: var(--accent-primary); }
+
+        /* --- 10 & 11. Contact & Newsletter --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: var(--bg-surface);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+        .contact-info h3 { font-size: 2rem; margin-bottom: 16px; }
+        .contact-info p { color: var(--text-secondary); margin-bottom: 32px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-base);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-family: inherit;
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-control:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        .newsletter-box {
+            background: linear-gradient(135deg, var(--accent-primary), #1e40af);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            color: white;
+        }
+        .newsletter-box h4 { font-size: 1.5rem; margin-bottom: 10px; }
+        .newsletter-form { display: flex; gap: 10px; margin-top: 20px; }
+        .newsletter-form input { flex: 1; padding: 14px; border-radius: 50px; border: none; outline: none; }
+        .newsletter-form button { background: var(--text-primary); color: var(--bg-base); padding: 14px 28px; border-radius: 50px; border: none; font-weight: 600; cursor: pointer; }
+
+        /* --- 12. Footer --- */
+        .footer {
+            background: var(--bg-surface-alt);
+            padding: 80px 0 30px;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .footer-logo { font-size: 1.8rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+        .footer-logo i { color: var(--accent-primary); }
+        .footer-text { color: var(--text-secondary); margin-bottom: 24px; }
+        
+        .social-links { display: flex; gap: 16px; }
+        .social-link {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        .social-link:hover { background: var(--accent-primary); color: white; transform: translateY(-3px); }
+
+        .footer-links h4 { font-size: 1.2rem; margin-bottom: 24px; }
+        .footer-links ul li { margin-bottom: 12px; }
+        .footer-links ul li a { color: var(--text-secondary); transition: var(--transition); }
+        .footer-links ul li a:hover { color: var(--accent-primary); padding-left: 5px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* --- Utils & Overlays --- */
+        /* Scroll Reveal Classes */
+        .reveal-up { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s ease-out; }
+        .reveal-zoom { opacity: 0; transform: scale(0.8); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translate(0) scale(1); }
+
+        /* Toast Notification */
+        #toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+        }
+        .toast {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--accent-primary);
+            display: flex; align-items: center; gap: 12px;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast i { color: #10b981; font-size: 1.5rem; }
+
+        /* Back to Top */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px; left: 30px;
+            width: 50px; height: 50px;
+            background: var(--accent-primary);
+            color: white;
+            border: none; border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        #back-to-top.show { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: translateY(-5px); }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .hero-content h1 { font-size: 3rem; }
+            .contact-grid { padding: 40px; gap: 40px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 70px 0; }
+            .menu-btn { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 70px; right: -100%;
+                width: 250px; height: calc(100vh - 70px);
+                background: var(--bg-surface);
+                flex-direction: column;
+                padding: 40px;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                transition: var(--transition);
+            }
+            .nav-menu.active { right: 0; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .pricing-card.featured { transform: scale(1); }
+            .pricing-card.featured:hover { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .slider-controls { width: 90%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Loading Screen -->
+    <div id="loader-wrapper">
+        <div class="spinner"></div>
+        <div class="loader-logo">AuraSpace AI</div>
+    </div>
+
+    <!-- 2. Sticky Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class='bx bx-headphone'></i> AuraSpace
+            </a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-btn" id="theme-btn" aria-label="Toggle Dark Mode">
+                    <i class='bx bx-moon'></i>
+                </button>
+                <button class="menu-btn" id="menu-btn" aria-label="Toggle Menu">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+            <div class="container hero-grid">
+                <div class="hero-content reveal-left reveal">
+                    <h1>Next-Gen Audio.<br><span>AI Powered.</span></h1>
+                    <p>Experience studio-quality sound with intelligent noise cancellation. AuraSpace adapts to your environment in real-time.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary" onclick="document.getElementById('pricing').scrollIntoView();">
+                            Buy Now <i class='bx bx-cart'></i>
+                        </button>
+                        <button class="btn btn-outline" onclick="document.getElementById('features').scrollIntoView();">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-image-wrapper reveal-zoom reveal">
+                    <div class="hero-slider" id="hero-slider">
+                        <!-- High quality Unsplash images -->
+                        <div class="slide active">
+                            <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?q=80&w=800&auto=format&fit=crop" alt="AuraSpace Headphones Black">
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop" alt="AuraSpace Headphones Silver">
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=800&auto=format&fit=crop" alt="AuraSpace Lifestyle">
+                        </div>
+                        
+                        <div class="slider-controls">
+                            <button class="slider-arrow prev-slide"><i class='bx bx-chevron-left'></i></button>
+                            <div class="slider-dots">
+                                <div class="dot active" data-index="0"></div>
+                                <div class="dot" data-index="1"></div>
+                                <div class="dot" data-index="2"></div>
+                            </div>
+                            <button class="slider-arrow next-slide"><i class='bx bx-chevron-right'></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Features Section -->
+        <section id="features" class="container">
+            <div class="section-header reveal-up reveal">
+                <h2 class="section-title">Why Choose AuraSpace?</h2>
+                <p class="section-subtitle">Packed with industry-leading technology to elevate your listening experience.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card reveal-up reveal">
+                    <div class="feature-icon"><i class='bx bx-chip'></i></div>
+                    <h3>AI Powered ANC</h3>
+                    <p>Adapts noise cancellation to your surroundings automatically.</p>
+                </div>
+                <div class="feature-card reveal-up reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon"><i class='bx bx-battery'></i></div>
+                    <h3>40-Hour Battery</h3>
+                    <p>Enjoy uninterrupted music for days on a single fast charge.</p>
+                </div>
+                <div class="feature-card reveal-up reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon"><i class='bx bx-diamond'></i></div>
+                    <h3>Premium Design</h3>
+                    <p>Crafted with memory foam and aerospace-grade aluminum.</p>
+                </div>
+                <div class="feature-card reveal-up reveal">
+                    <div class="feature-icon"><i class='bx bx-cloud'></i></div>
+                    <h3>Cloud Sync</h3>
+                    <p>Save your EQ presets to the cloud and access anywhere.</p>
+                </div>
+                <div class="feature-card reveal-up reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon"><i class='bx bx-check-shield'></i></div>
+                    <h3>Secure Payment</h3>
+                    <p>Bank-level encryption for a safe and seamless checkout.</p>
+                </div>
+                <div class="feature-card reveal-up reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon"><i class='bx bx-support'></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated team is always here to assist you.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Product Gallery -->
+        <section id="gallery" class="container">
+            <div class="section-header reveal-up reveal">
+                <h2 class="section-title">Visual Excellence</h2>
+                <p class="section-subtitle">Take a closer look at the stunning design of AuraSpace AI.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Unsplash Images for Gallery -->
+                <div class="gallery-item reveal-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop" alt="Gallery 1" class="gallery-img">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item reveal-zoom reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?q=80&w=600&auto=format&fit=crop" alt="Gallery 2" class="gallery-img">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item reveal-zoom reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=600&auto=format&fit=crop" alt="Gallery 3" class="gallery-img">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item reveal-zoom reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=600&auto=format&fit=crop" alt="Gallery 4" class="gallery-img">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox">
+            <div class="lb-controls">
+                <button class="lb-close" id="lb-close"><i class='bx bx-x'></i></button>
+                <button class="lb-prev" id="lb-prev"><i class='bx bx-chevron-left'></i></button>
+                <button class="lb-next" id="lb-next"><i class='bx bx-chevron-right'></i></button>
+            </div>
+            <img src="" alt="Lightbox Image" id="lightbox-img">
+        </div>
+
+        <!-- 6. Pricing Section -->
+        <section id="pricing" class="container">
+            <div class="section-header reveal-up reveal">
+                <h2 class="section-title">Choose Your Plan</h2>
+                <p class="section-subtitle">Transparent pricing with no hidden fees.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="pricing-card reveal-up reveal">
+                    <h3 class="plan-name">Starter</h3>
+                    <div class="plan-price">₹499<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li><i class='bx bx-check'></i> 5 Device Syncs</li>
+                        <li><i class='bx bx-check'></i> Basic EQ Settings</li>
+                        <li><i class='bx bx-check'></i> Standard ANC</li>
+                        <li><i class='bx bx-check'></i> Email Support</li>
+                        <li><i class='bx bx-x' style="color:var(--text-secondary)"></i> <s>Priority Updates</s></li>
+                    </ul>
+                    <button class="btn btn-outline" style="width:100%" onclick="selectPlan('Starter')">Choose Starter</button>
+                </div>
+
+                <!-- Professional -->
+                <div class="pricing-card featured reveal-zoom reveal">
+                    <div class="featured-badge">POPULAR</div>
+                    <h3 class="plan-name">Professional</h3>
+                    <div class="plan-price">₹999<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li><i class='bx bx-check'></i> 15 Device Syncs</li>
+                        <li><i class='bx bx-check'></i> Advanced AI EQ</li>
+                        <li><i class='bx bx-check'></i> Adaptive ANC</li>
+                        <li><i class='bx bx-check'></i> Spatial Audio</li>
+                        <li><i class='bx bx-check'></i> Priority Support</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%" onclick="selectPlan('Professional')">Choose Pro</button>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card reveal-up reveal">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <div class="plan-price">₹1999<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li><i class='bx bx-check'></i> Unlimited Syncs</li>
+                        <li><i class='bx bx-check'></i> Custom AI Profiles</li>
+                        <li><i class='bx bx-check'></i> Lossless Audio Support</li>
+                        <li><i class='bx bx-check'></i> Dedicated Manager</li>
+                        <li><i class='bx bx-check'></i> 24/7 Phone Support</li>
+                    </ul>
+                    <button class="btn btn-outline" style="width:100%" onclick="selectPlan('Enterprise')">Choose Enterprise</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Statistics Section -->
+        <section class="stats-section">
+            <div class="container stats-grid" id="stats">
+                <div class="stat-item reveal-up reveal">
+                    <h4 class="counter" data-target="10000">0</h4>
+                    <p>Customers</p>
+                </div>
+                <div class="stat-item reveal-up reveal" style="transition-delay: 0.1s;">
+                    <h4 class="counter" data-target="500">0</h4>
+                    <p>Reviews</p>
+                </div>
+                <div class="stat-item reveal-up reveal" style="transition-delay: 0.2s;">
+                    <h4><span class="counter" data-target="99">0</span>%</h4>
+                    <p>Satisfaction</p>
+                </div>
+                <div class="stat-item reveal-up reveal" style="transition-delay: 0.3s;">
+                    <h4 class="counter" data-target="50">0</h4>
+                    <p>Countries</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Testimonials -->
+        <section id="testimonials" class="container">
+            <div class="section-header reveal-up reveal">
+                <h2 class="section-title">What Users Say</h2>
+                <p class="section-subtitle">Join thousands of satisfied audiophiles globally.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Faces from UI Faces / Unsplash -->
+                <div class="testimonial-card reveal-up reveal">
+                    <div class="stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i></div>
+                    <p class="review-text">"The ANC on the AuraSpace is unbelievable. It completely blocks out engine noise on my flights. Best purchase this year."</p>
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="User">
+                        <div>
+                            <h5>Sarah Jenkins</h5>
+                            <p>Music Producer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal-up reveal" style="transition-delay: 0.1s;">
+                    <div class="stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star-half'></i></div>
+                    <p class="review-text">"Incredible battery life! I charge it once a week with heavy usage. The sound profile is perfectly balanced for all genres."</p>
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=150&auto=format&fit=crop" alt="User">
+                        <div>
+                            <h5>Michael Chang</h5>
+                            <p>Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal-up reveal" style="transition-delay: 0.2s;">
+                    <div class="stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i></div>
+                    <p class="review-text">"Premium build quality. They are super comfortable even after 6 hours of continuous wear. The AI features actually work."</p>
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop" alt="User">
+                        <div>
+                            <h5>Emma Watson</h5>
+                            <p>Content Creator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FAQ Section -->
+        <section id="faq" class="container">
+            <div class="section-header reveal-up reveal">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know about the product and billing.</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="accordion-item reveal-up reveal active">
+                    <button class="accordion-header">
+                        Is shipping free?
+                        <i class='bx bx-chevron-down'></i>
+                    </button>
+                    <div class="accordion-body" style="max-height: 200px;">
+                        <div class="accordion-content">
+                            Yes, we offer free worldwide shipping on all AuraSpace AI orders. Delivery usually takes 3-5 business days depending on your region.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item reveal-up reveal">
+                    <button class="accordion-header">
+                        How long is the warranty?
+                        <i class='bx bx-chevron-down'></i>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Every AuraSpace headphone comes with a standard 2-year international warranty covering any manufacturing defects.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item reveal-up reveal">
+                    <button class="accordion-header">
+                        Can I return the product?
+                        <i class='bx bx-chevron-down'></i>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Absolutely. We have a 30-day no-questions-asked return policy. If you aren't satisfied, ship it back for a full refund.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item reveal-up reveal">
+                    <button class="accordion-header">
+                        Is payment secure?
+                        <i class='bx bx-chevron-down'></i>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Yes, all payments are processed through Stripe with 256-bit encryption. We do not store your credit card information on our servers.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10 & 11. Contact & Newsletter Section -->
+        <section id="contact" class="container">
+            <div class="contact-grid reveal-zoom reveal">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions? Fill out the form and our team will get back to you within 24 hours.</p>
+                    
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="name" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" class="form-control" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" class="form-control" placeholder="Phone Number (10 digits)" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message <i class='bx bx-send'></i></button>
+                    </form>
+                </div>
+                
+                <div>
+                    <!-- Image or graphic can go here, using a sleek newsletter box instead -->
+                    <div style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                        <img src="https://images.unsplash.com/photo-1599669454699-248893623440?q=80&w=600&auto=format&fit=crop" alt="Support" style="border-radius: 20px; box-shadow: var(--shadow-sm); margin-bottom: 20px; max-height: 300px;">
+                        
+                        <div class="newsletter-box">
+                            <h4>Subscribe to Newsletter</h4>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">Get the latest updates, software releases and exclusive discounts.</p>
+                            <form class="newsletter-form" id="newsletter-form">
+                                <input type="email" id="nl-email" placeholder="Enter your email" required>
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 12. Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo"><i class='bx bx-headphone'></i> AuraSpace</a>
+                    <p class="footer-text">Elevating the human listening experience through artificial intelligence and premium engineering.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class='bx bxl-facebook'></i></a>
+                        <a href="#" class="social-link"><i class='bx bxl-twitter'></i></a>
+                        <a href="#" class="social-link"><i class='bx bxl-instagram'></i></a>
+                        <a href="#" class="social-link"><i class='bx bxl-linkedin'></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 AuraSpace AI. All rights reserved. Full Stack Submission Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class='bx bx-up-arrow-alt'></i>
+    </button>
+
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Loading Screen ---
+            const loader = document.getElementById('loader-wrapper');
+            window.addEventListener('load', () => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.visibility = 'hidden';
+                }, 500);
+            });
+
+            // --- 2. Dark Mode Toggle & Local Storage ---
+            const themeBtn = document.getElementById('theme-btn');
+            const htmlEl = document.documentElement;
+            
+            // Check LS
+            const savedTheme = localStorage.getItem('auraspace_theme');
+            if (savedTheme) {
+                htmlEl.setAttribute('data-theme', savedTheme);
+                updateThemeIcon(savedTheme);
+            }
+
+            themeBtn.addEventListener('click', () => {
+                const currentTheme = htmlEl.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                htmlEl.setAttribute('data-theme', newTheme);
+                localStorage.setItem('auraspace_theme', newTheme);
+                updateThemeIcon(newTheme);
+                addRippleEffect(themeBtn);
+            });
+
+            function updateThemeIcon(theme) {
+                themeBtn.innerHTML = theme === 'dark' ? "<i class='bx bx-sun'></i>" : "<i class='bx bx-moon'></i>";
+            }
+
+            // --- 3. Sticky Navbar & ScrollSpy ---
+            const navbar = document.getElementById('navbar');
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                // Sticky Nav
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // ScrollSpy - Highlight Active Menu
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // --- 4. Mobile Hamburger Menu ---
+            const menuBtn = document.getElementById('menu-btn');
+            const navMenu = document.getElementById('nav-menu');
+
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = navMenu.classList.contains('active') ? 'bx-x' : 'bx-menu';
+                menuBtn.innerHTML = `<i class='bx ${icon}'></i>`;
+            });
+
+            // Close menu on link click
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    menuBtn.innerHTML = "<i class='bx bx-menu'></i>";
+                });
+            });
+
+            // --- 5. Button Ripple Effect ---
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    addRippleEffect(this, e);
+                });
+            });
+
+            function addRippleEffect(button, e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                
+                // If event is passed, calculate click pos, otherwise center
+                if (e) {
+                    const rect = button.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    ripple.style.width = ripple.style.height = `${size}px`;
+                    ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+                    ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+                } else {
+                    ripple.style.width = ripple.style.height = `100px`;
+                    ripple.style.left = `50%`;
+                    ripple.style.top = `50%`;
+                    ripple.style.transform = `translate(-50%, -50%) scale(0)`;
+                }
+
+                button.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            }
+
+            // --- 6. Hero Image Slider ---
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.querySelector('.prev-slide');
+            const nextBtn = document.querySelector('.next-slide');
+            const sliderWrapper = document.getElementById('hero-slider');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function goToSlide(n) {
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide].classList.remove('active');
+                currentSlide = (n + slides.length) % slides.length;
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+
+            function nextSlide() { goToSlide(currentSlide + 1); }
+            function prevSlide() { goToSlide(currentSlide - 1); }
+
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    goToSlide(parseInt(e.target.dataset.index));
+                });
+            });
+
+            // Auto Slide with Pause on Hover
+            function startSlider() { slideInterval = setInterval(nextSlide, 3000); }
+            function stopSlider() { clearInterval(slideInterval); }
+
+            sliderWrapper.addEventListener('mouseenter', stopSlider);
+            sliderWrapper.addEventListener('mouseleave', startSlider);
+            startSlider(); // Init
+
+            // --- 7. Scroll Reveal Animation (Intersection Observer) ---
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Animate only once
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // --- 8. Animated Counters ---
+            const counters = document.querySelectorAll('.counter');
+            let hasCounted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !hasCounted) {
+                    hasCounted = true;
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // 2 seconds
+                        const increment = target / (duration / 16); // 60fps
+                        
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.innerText = Math.ceil(current) + (target > 1000 ? '+' : '');
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target + (target > 100 ? '+' : '');
+                            }
+                        };
+                        updateCounter();
+                    });
+                }
+            }, { threshold: 0.5 });
+
+            counterObserver.observe(document.getElementById('stats'));
+
+            // --- 9. Gallery Lightbox ---
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lbClose = document.getElementById('lb-close');
+            const lbPrev = document.getElementById('lb-prev');
+            const lbNext = document.getElementById('lb-next');
+            let currentLbIndex = 0;
+
+            galleryItems.forEach((img, index) => {
+                img.parentElement.addEventListener('click', () => {
+                    currentLbIndex = index;
+                    openLightbox();
+                });
+            });
+
+            function openLightbox() {
+                lightboxImg.src = galleryItems[currentLbIndex].src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Stop background scroll
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            lbClose.addEventListener('click', closeLightbox);
+            
+            lbPrev.addEventListener('click', () => {
+                currentLbIndex = (currentLbIndex - 1 + galleryItems.length) % galleryItems.length;
+                lightboxImg.src = galleryItems[currentLbIndex].src;
+            });
+            
+            lbNext.addEventListener('click', () => {
+                currentLbIndex = (currentLbIndex + 1) % galleryItems.length;
+                lightboxImg.src = galleryItems[currentLbIndex].src;
+            });
+
+            // Keyboard Escape & Arrow Support
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') lbPrev.click();
+                if (e.key === 'ArrowRight') lbNext.click();
+            });
+
+            // Close on outside click
+            lightbox.addEventListener('click', (e) => {
+                if(e.target === lightbox) closeLightbox();
+            });
+
+            // --- 10. FAQ Accordion ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const body = this.nextElementSibling;
+                    
+                    // Close others (Only one item open)
+                    document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.accordion-body').style.maxHeight = null;
+                        }
+                    });
+
+                    // Toggle current
+                    if (item.classList.contains('active')) {
+                        item.classList.remove('active');
+                        body.style.maxHeight = null;
+                    } else {
+                        item.classList.add('active');
+                        body.style.maxHeight = body.querySelector('.accordion-content').scrollHeight + "px";
+                    }
+                });
+            });
+
+            // Initialize the first one (from HTML style)
+            const firstBody = document.querySelector('.accordion-item.active .accordion-body');
+            if(firstBody) firstBody.style.maxHeight = firstBody.querySelector('.accordion-content').scrollHeight + "px";
+
+            // --- 11. Custom Toast Notification ---
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = `<i class='bx bxs-check-circle'></i> <span>${message}</span>`;
+                
+                container.appendChild(toast);
+                
+                // Animate in
+                setTimeout(() => toast.classList.add('show'), 100);
+                
+                // Remove after 3s
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // --- 12. Save Selected Pricing Plan ---
+            window.selectPlan = function(planName) {
+                localStorage.setItem('auraspace_plan', planName);
+                showToast(`✔ ${planName} Plan Added Successfully`);
+            }
+
+            // --- 13. Forms & Validation ---
+            // Contact Form
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                
+                // Regex Validations
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const phoneRegex = /^\d{10}$/; // Exactly 10 digits
+
+                if (!emailRegex.test(email)) {
+                    alert("Please enter a valid email address.");
+                    return;
+                }
+                
+                if (!phoneRegex.test(phone)) {
+                    alert("Please enter a valid 10-digit phone number.");
+                    return;
+                }
+
+                showToast("✔ Message Sent Successfully!");
+                contactForm.reset();
+            });
+
+            // Newsletter Form
+            const nlForm = document.getElementById('newsletter-form');
+            nlForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('nl-email').value;
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert("Please enter a valid email address.");
+                    return;
+                }
+
+                localStorage.setItem('auraspace_newsletter', email);
+                showToast("✔ Subscription Successful!");
+                nlForm.reset();
+            });
+
+            // --- 14. Back To Top Button ---
+            const bttBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    bttBtn.classList.add('show');
+                } else {
+                    bttBtn.classList.remove('show');
+                }
+            });
+
+            bttBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
